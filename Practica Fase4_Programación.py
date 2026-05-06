@@ -59,6 +59,34 @@ class Servicio(EntidadSistema, ABC):
         # Aquí se hara el calculo matematico para cada cuenta
         pass
 
+# Adicion al codigo : TIPOS DE SERVICIO 
+# Servicio 1: Hospedaje
+class ServicioHospedaje(Servicio):
+    def calcular_costo(self, noches=1):
+        # Multiplicamos el costo por noche
+        return self.costo_base * noches
+
+    def mostrar_detalle(self):
+        return f"Servicio: Hospedaje en {self.nombre_servicio}"
+
+# Servicio 2: Transporte
+class ServicioTransporte(Servicio):
+    def calcular_costo(self, pasajeros=1):
+        # El costo base es por persona
+        return self.costo_base * pasajeros
+
+    def mostrar_detalle(self):
+        return f"Servicio: Transporte tipo {self.nombre_servicio}"
+
+# Servicio 3: Guía Turístico
+class ServicioGuia(Servicio):
+    def calcular_costo(self, horas=1):
+        # Cobro por horas de recorrido
+        return self.costo_base * horas
+
+    def mostrar_detalle(self):
+        return f"Servicio: Guía para {self.nombre_servicio}"
+
 # 6. GESTOR DE RESERVAS
 class Reserva:
     def __init__(self, id_reserva, cliente, servicio):
@@ -71,6 +99,8 @@ class Reserva:
         try:
             logging.info(f"Procesando reserva: {self.id_reserva}")
             print(f"Reserva para: {self.cliente.mostrar_detalle()}")
+            # Mostramos que servicio eligió
+            print(f"Detalle: {self.servicio.mostrar_detalle()}")
 
         except Exception as e:
             # Si hay error, lo anota en el archivo y avisa
@@ -80,4 +110,3 @@ class Reserva:
         finally:
             # Esto se muestrara siempre al finalizar el proceso
             print("Fin del proceso de reserva.")
-
